@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Built For Life Financial &mdash; Discovery Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0d1f3c;--gold:#b8963e;--gold-dark:#7a5e1e;--gold-light:#d4af6a;
+--cream:#f5f0e8;--white:#fff;--text:#1a1a2e;--muted:#5a5a6a;--border:#ddd8ce;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);}
+.header{background:var(--navy);padding:38px 48px 30px;text-align:center;position:relative;}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.header-eyebrow{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:10.5px;letter-spacing:5px;text-transform:uppercase;margin-bottom:8px;}
+.header h1{font-family:'Cormorant Garamond',serif;color:#fff;font-size:46px;font-weight:300;line-height:1.1;letter-spacing:1.5px;}
+.header h1 em{color:var(--gold-light);font-style:italic;}
+.header-ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 10px;}
+.header-ornament span{height:1px;width:60px;background:rgba(184,150,62,.4);display:block;}
+.header-sub{font-size:9.5px;color:rgba(255,255,255,.38);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-family:'Jost',sans-serif;}
+.header-tagline{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;color:rgba(255,255,255,.6);font-style:italic;margin-bottom:10px;}
+.header-contact{font-size:11.5px;color:rgba(255,255,255,.38);}
+.header-contact a{color:var(--gold-light);text-decoration:none;}
+.intro{background:var(--navy);padding:0 48px 24px;text-align:center;border-bottom:3px solid rgba(184,150,62,.4);}
+.intro p{font-family:'Cormorant Garamond',serif;font-size:15.5px;font-style:italic;color:rgba(255,255,255,.5);line-height:1.7;max-width:580px;margin:0 auto;}
+.fields-row{background:#fff;border-bottom:2px solid rgba(184,150,62,.35);padding:22px 48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;}
+.field-group label{display:block;font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:6px;}
+.field-group input{width:100%;border:none;border-bottom:1px solid var(--border);background:transparent;padding:6px 0;font-family:'Jost',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s;}
+.field-group input:focus{border-bottom-color:var(--gold-dark);}
+.field-group input::placeholder{color:#c0b8ae;font-style:italic;font-size:13px;}
+.questions-wrapper{max-width:760px;margin:0 auto;}
+.question-block{background:#fff;border-bottom:1px solid var(--border);padding:30px 48px;}
+.question-block:last-of-type{border-bottom:none;}
+.q-header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;}
+.q-number{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--gold-dark);opacity:.5;line-height:1;flex-shrink:0;}
+.q-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--navy);line-height:1.35;}
+.q-subtitle{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px;font-style:italic;padding-left:56px;}
+.options-grid{display:flex;flex-direction:column;gap:8px;}
+.option-btn{display:flex;align-items:flex-start;gap:12px;padding:11px 15px;border:1px solid var(--border);border-radius:3px;background:var(--cream);cursor:pointer;transition:all .18s;text-align:left;width:100%;font-family:'Jost',sans-serif;user-select:none;}
+.option-btn:hover{border-color:var(--gold);background:#fdfaf4;}
+.option-btn.selected{background:var(--navy);border-color:var(--gold);}
+.option-check{width:15px;height:15px;min-width:15px;border:1.5px solid var(--border);border-radius:2px;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .18s;background:#fff;flex-shrink:0;}
+.option-btn.selected .option-check{background:var(--gold);border-color:var(--gold);}
+.option-check svg{display:none;width:9px;height:9px;}
+.option-btn.selected .option-check svg{display:block;}
+.option-text{font-size:13px;font-weight:400;line-height:1.45;color:var(--text);}
+.option-btn.selected .option-text{color:#fff;}
+.cta-section{background:var(--navy);padding:44px 48px 36px;text-align:center;position:relative;}
+.cta-section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.cta-eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);font-weight:600;margin-bottom:10px;}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:#fff;margin-bottom:3px;line-height:1.2;}
+.cta-title em{color:var(--gold-light);font-style:italic;}
+.cta-value{font-size:10.5px;color:var(--gold-light);letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:20px;}
+.cta-pillars{display:flex;justify-content:center;gap:0;margin-bottom:6px;flex-wrap:wrap;}
+.cta-pillar{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(255,255,255,.65);padding:0 20px;border-right:1px solid rgba(255,255,255,.18);line-height:1;}
+.cta-pillar:last-child{border-right:none;}
+.cta-tagline{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:rgba(255,255,255,.42);margin-bottom:24px;margin-top:8px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--navy);font-family:'Jost',sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:15px 42px;border:none;cursor:pointer;border-radius:2px;transition:all .2s;}
+.cta-btn:hover{background:var(--gold-light);transform:translateY(-1px);}
+.cta-btn:disabled{opacity:.7;cursor:not-allowed;transform:none;}
+.cta-contact{margin-top:18px;font-size:11.5px;color:rgba(255,255,255,.35);}
+.cta-contact a{color:var(--gold-light);text-decoration:none;}
+.footer{background:#08132a;text-align:center;padding:15px 48px;font-size:10px;color:rgba(255,255,255,.25);letter-spacing:1px;}
+#success-overlay{display:none;position:fixed;inset:0;background:rgba(13,31,60,.92);z-index:9999;align-items:center;justify-content:center;}
+#success-overlay.show{display:flex;}
+.success-card{background:var(--navy);border:1px solid var(--gold);border-radius:6px;padding:48px 56px;text-align:center;max-width:480px;}
+.success-card h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:28px;font-weight:300;margin-bottom:12px;}
+.success-card p{color:rgba(255,255,255,.65);font-size:14px;line-height:1.6;}
+.success-card .close-btn{margin-top:24px;display:inline-block;background:var(--gold);color:var(--navy);font-family:'Jost',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 28px;border:none;cursor:pointer;border-radius:2px;}
+@media(max-width:620px){.fields-row{grid-template-columns:1fr;padding:18px 22px;}.question-block{padding:24px 22px;}.header,.intro,.cta-section{padding-left:22px;padding-right:22px;}.q-subtitle{padding-left:0;}.header h1{font-size:34px;}}
+</style>
+<script>
+var _eu='elisha.springsteen',_ed='bflagency.com';
+function _em(){return _eu+'@'+_ed;}
+document.addEventListener('DOMContentLoaded',function(){
+  document.body.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document.body){
+      if(t.classList.contains('option-btn')){t.classList.toggle('selected');return;}
+      t=t.parentElement;
+    }
+  });
+  var links=document.querySelectorAll('.email-link');
+  links.forEach(function(a){a.href='mailto:'+_em();a.textContent=_em();});
+});
+function bflSubmit(){
+  var name=document.querySelector('input[name="name"]').value.trim();
+  var email=document.querySelector('input[name="email"]').value.trim();
+  var phone=document.querySelector('input[name="phone"]').value.trim();
+  if(!name||!email){alert('Please enter your name and email address before submitting.');return;}
+  var sel=[];
+  document.querySelectorAll('.options-grid').forEach(function(g,i){
+    var s=[];g.querySelectorAll('.option-btn.selected .option-text').forEach(function(t){s.push(t.textContent.trim());});
+    if(s.length)sel.push('Q'+(i+1)+': '+s.join('; '));
+  });
+  var msg=sel.length?sel.join('\n'):'No selections made.';
+  var btn=document.querySelector('.cta-btn');
+  btn.textContent='Sending…';btn.disabled=true;
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:'5fec1da6-9e3a-4746-88b4-a371921882b3',subject:'New BFL Discovery Questionnaire — '+name,
+      from_name:'BFL Discovery Form',name:name,email:email,phone:phone||'Not provided',
+      questionnaire_responses:msg,botcheck:''})
+  }).then(function(r){return r.json();})
+  .then(function(d){
+    btn.textContent='Send My Information — I’m Ready';btn.disabled=false;
+    if(d.success){document.getElementById('success-overlay').classList.add('show');}
+    else{window.location.href='mailto:'+_em()+'?subject=New BFL Discovery — '+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\n\n'+msg);}
+  }).catch(function(){
+    btn.textContent='Send My Information — I’m Ready';btn.disabled=false;
+    window.location.href='mailto:'+_em()+'?subject=New BFL Discovery — '+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\n\n'+msg);
+  });
+}
+</script>
+</head>
+<body>
+<div id="success-overlay">
+<div class="success-card">
+<h2>Message Received</h2>
+<p>Thank you for completing the questionnaire. Elisha will be in touch with you soon to schedule your complimentary Wealth Strategy Analysis.</p>
+<button class="close-btn" onclick="document.getElementById('success-overlay').classList.remove('show')">Close</button>
+</div></div>
+<div class="header">
+<div class="header-eyebrow">Built For Life Financial</div>
+<h1>Discovery <em>Questionnaire</em></h1>
+<div class="header-ornament"><span></span><i style="color:var(--gold);font-size:8px;">✦</i><span></span></div>
+<div class="header-sub">Health · Wealth · Life · Retirement Income · Legal · ID Security · Business · Travel</div>
+<div class="header-tagline">A Conversation About Your Financial Life</div>
+<div class="header-contact">Elisha Springsteen &middot; Wealth Strategist &nbsp;|&nbsp;
+<a href="tel:2627209893">(262) 720-9893</a> &nbsp;|&nbsp;
+<a class="email-link" href="#"></a> &nbsp;|&nbsp;
+<a href="https://bflagency.com">bflagency.com</a></div>
+</div>
+<div class="intro">
+<p>Before we build anything, let&rsquo;s understand where you are &mdash; and where you want to go.<br>
+There are no wrong answers. This is simply a starting point for your custom financial blueprint.</p>
+</div>
+<div class="fields-row">
+<div class="field-group"><label>Full Name</label><input type="text" name="name" placeholder="Your name"></div>
+<div class="field-group"><label>Phone</label><input type="tel" name="phone" placeholder="(000) 000-0000"></div>
+<div class="field-group"><label>Email</label><input type="email" name="email" placeholder="you@email.com"></div>
+</div>
+<div class="questions-wrapper">
+<div class="question-block">
+<div class="q-header"><span class="q-number">01</span><div class="q-title">If you could upgrade one area of your financial life right now &mdash; with zero friction &mdash; what would it be?</div></div>
+<div class="q-subtitle">Think about protection, growth, income, peace of mind, or freedom.</div>
+<div class="options-grid"><div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I want more money working for me &mdash; not just sitting there</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I want to stop worrying about what happens if something goes wrong</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I want a clear plan &mdash; right now I&rsquo;m just guessing</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I want to protect what I&rsquo;ve built and make sure it transfers</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I want my business running like a financial machine, not a liability</span></div></div>
+</div>
+<div class="question-block">
+<div class="q-header"><span class="q-number">02</span><div class="q-title">Where are you currently leaving money on the table &mdash; in taxes, benefits, or missed opportunities?</div></div>
+<div class="q-subtitle">Most people are unknowingly overpaying or under-protected.</div>
+<div class="options-grid"><div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I pay too much in taxes and don&rsquo;t have a real strategy</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">My employees and I aren&rsquo;t getting the benefits we deserve</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">My money isn&rsquo;t growing &mdash; it&rsquo;s just sitting in a savings account</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I have a 401(k) or IRA but I&rsquo;m not sure it&rsquo;s working hard enough</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I don&rsquo;t have the right protection in place for my income or assets</span></div></div>
+</div>
+<div class="question-block">
+<div class="q-header"><span class="q-number">03</span><div class="q-title">What does financial security look like for you &mdash; and does your current setup actually get you there?</div></div>
+<div class="q-subtitle">Security means something different to everyone. This reveals the gap between where you are and where you want to be.</div>
+<div class="options-grid"><div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">Never running out of money in retirement</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">My family is protected no matter what happens to me</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">My business can survive &mdash; and thrive &mdash; without me</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">I have multiple income streams that don&rsquo;t depend on my hours</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">My wealth transfers to the people I love &mdash; on my terms</span></div></div>
+</div>
+<div class="question-block" style="border-bottom:none;">
+<div class="q-header"><span class="q-number">04</span><div class="q-title">If you had a financial architect &mdash; someone who custom-designed your ideal setup from scratch &mdash; what would you ask them to build first?</div></div>
+<div class="q-subtitle">Not a product salesperson. A financial architect who maps your full picture and builds the right structure, in the right order.</div>
+<div class="options-grid"><div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">A tax strategy that actually keeps more of what I earn</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">A protection plan so my family never has to worry</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">A retirement income plan that guarantees I never run out</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">A wealth-building strategy that grows without market risk</span></div>
+<div class="option-btn"><span class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1.5,5.5 4.5,8.5 10.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="option-text">A complete business benefits and financing structure</span></div></div>
+</div>
+</div>
+<div class="cta-section">
+<div class="cta-eyebrow">Your Next Step</div>
+<div class="cta-title">Complimentary <em>Wealth Strategy Analysis</em></div>
+<div class="cta-value">Valued at $5,000</div>
+<div class="cta-pillars">
+<span class="cta-pillar">No commitment</span>
+<span class="cta-pillar">No pitch</span>
+<span class="cta-pillar">No obligation</span>
+</div>
+<div class="cta-tagline">Just clarity on where you stand &mdash; and exactly where your opportunities are.</div>
+<button class="cta-btn" onclick="bflSubmit()">Send My Information &mdash; I&rsquo;m Ready</button>
+<div class="cta-contact">
+<a href="tel:2627209893">(262) 720-9893</a> &nbsp;&middot;&nbsp;
+<a class="email-link" href="#"></a> &nbsp;&middot;&nbsp;
+<a href="https://bflagency.com">bflagency.com</a>
+</div>
+</div>
+<div class="footer">Built For Life Financial &middot; Elisha Springsteen, Wealth Strategist &middot; bflagency.com</div>
+</body>
+</html>

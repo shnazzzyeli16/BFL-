@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Built For Life Financial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0d1f3c;--gold:#b8963e;--gold-dark:#7a5e1e;--gold-light:#d4af6a;
+--cream:#f5f0e8;--white:#fff;--text:#1a1a2e;--muted:#5a5a6a;--border:#ddd8ce;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);}
+.header{background:var(--navy);padding:22px 34px 18px;text-align:center;position:relative;}
+.header::after{content:'';display:block;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:absolute;bottom:0;left:0;right:0;}
+.header-logo{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px;}
+.header h1{font-family:'Cormorant Garamond',serif;color:#fff;font-size:23px;font-weight:300;}
+.header h1 em{color:var(--gold-light);font-style:italic;}
+.header-sub{margin-top:4px;font-size:9.5px;color:rgba(255,255,255,.38);letter-spacing:1.5px;text-transform:uppercase;}
+.header-contact{margin-top:8px;font-size:11px;color:rgba(255,255,255,.4);}
+.header-contact a{color:var(--gold-light);text-decoration:none;}
+.broker-bar{background:#f3ede3;border-bottom:1px solid var(--border);padding:9px 34px;text-align:center;font-size:11px;color:var(--muted);font-style:italic;}
+.broker-bar strong{color:var(--navy);font-style:normal;font-weight:600;}
+.name-bar{background:#fff;border-bottom:1px solid var(--border);padding:14px 34px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;max-width:920px;margin:0 auto;}
+.field-group label{display:block;font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:4px;}
+.field-group input{width:100%;border:none;border-bottom:1px solid var(--border);background:transparent;padding:5px 0;font-family:'Jost',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;}
+.field-group input:focus{border-bottom-color:var(--gold-dark);}
+.field-group input::placeholder{color:#c0b8ae;font-style:italic;}
+.brings-section{background:#fff;border-bottom:1px solid var(--border);padding:12px 34px;max-width:920px;margin:0 auto;}
+.brings-label{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);font-weight:700;margin-bottom:9px;}
+.brings-options{display:flex;flex-wrap:wrap;gap:7px;}
+.tag-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--border);border-radius:3px;background:var(--cream);font-family:'Jost',sans-serif;font-size:12px;cursor:pointer;transition:all .18s;color:var(--text);user-select:none;}
+.tag-btn:hover{border-color:var(--gold);background:#fdf9f2;}
+.tag-btn.selected{background:var(--navy);border-color:var(--gold);color:#fff;}
+.tag-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;}
+.tag-btn.selected .tag-dot{background:var(--gold);border-color:var(--gold);}
+.grid-wrapper{max-width:920px;margin:0 auto;padding:14px 34px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid-full{grid-column:1/-1;}
+.section-box{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.section-head{background:var(--navy);padding:8px 14px;}
+.section-head h2{font-family:'Cormorant Garamond',serif;color:#fff;font-size:15px;font-weight:600;}
+.section-head .carriers{font-size:9px;color:var(--gold-light);letter-spacing:.8px;margin-top:1px;}
+.section-items{padding:8px 14px;}
+.check-item{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid #f0ebe3;cursor:pointer;transition:background .15s;user-select:none;}
+.check-item:last-child{border-bottom:none;}
+.check-item:hover{background:#fdfaf5;margin:0 -3px;padding-left:3px;padding-right:3px;}
+.check-box{width:14px;height:14px;min-width:14px;border:1.5px solid var(--border);border-radius:2px;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;background:var(--cream);flex-shrink:0;}
+.check-item.selected .check-box{background:var(--gold);border-color:var(--gold);}
+.check-box svg{display:none;width:9px;height:9px;}
+.check-item.selected .check-box svg{display:block;}
+.check-label{font-size:12px;line-height:1.4;color:var(--text);}
+.check-item.selected .check-label{color:var(--navy);font-weight:500;}
+.bottom-row{max-width:920px;margin:12px auto 0;padding:0 34px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.inline-section{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.inline-head{background:var(--navy);padding:8px 14px;}
+.inline-head h3{font-family:'Cormorant Garamond',serif;color:#fff;font-size:13px;font-weight:600;}
+.inline-options{padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:3px;background:var(--cream);font-family:'Jost',sans-serif;font-size:12px;cursor:pointer;transition:all .18s;color:var(--text);user-select:none;}
+.pill-btn:hover{border-color:var(--gold);}
+.pill-btn.selected{background:var(--navy);border-color:var(--gold);color:#fff;}
+.pill-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;}
+.pill-btn.selected .pill-dot{background:var(--gold);border-color:var(--gold);}
+.who-box{background:var(--navy);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.who-head{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.1);}
+.who-head h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:15px;font-weight:600;}
+.who-list{padding:10px 14px;columns:2;gap:8px;}
+.who-list li{font-size:11.5px;color:rgba(255,255,255,.72);list-style:none;padding:2px 0 2px 12px;position:relative;break-inside:avoid;}
+.who-list li::before{content:'■';position:absolute;left:0;color:var(--gold);font-size:6.5px;top:5px;}
+.cta-section{background:var(--navy);margin:14px auto 0;max-width:920px;border-radius:4px 4px 0 0;padding:24px 34px 20px;text-align:center;position:relative;}
+.cta-section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.cta-eyebrow{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);font-weight:600;margin-bottom:6px;}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:300;color:#fff;margin-bottom:2px;line-height:1.2;}
+.cta-title em{color:var(--gold-light);font-style:italic;}
+.cta-value{font-size:10px;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:12px;}
+.cta-pillars{display:flex;justify-content:center;gap:0;margin-bottom:4px;flex-wrap:wrap;}
+.cta-pillar{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;font-weight:300;color:rgba(255,255,255,.6);padding:0 16px;border-right:1px solid rgba(255,255,255,.18);line-height:1;}
+.cta-pillar:last-child{border-right:none;}
+.cta-tagline{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(255,255,255,.4);margin-bottom:16px;margin-top:6px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--navy);font-family:'Jost',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;border:none;cursor:pointer;border-radius:2px;transition:background .2s;}
+.cta-btn:hover{background:var(--gold-light);}
+.cta-btn:disabled{opacity:.7;cursor:not-allowed;}
+.cta-contact{margin-top:12px;font-size:11px;color:rgba(255,255,255,.32);}
+.cta-contact a{color:var(--gold-light);text-decoration:none;}
+.footer{background:#08132a;text-align:center;padding:12px 34px;font-size:9.5px;color:rgba(255,255,255,.25);letter-spacing:1px;max-width:920px;margin:0 auto;}
+#success-overlay{display:none;position:fixed;inset:0;background:rgba(13,31,60,.92);z-index:9999;align-items:center;justify-content:center;}
+#success-overlay.show{display:flex;}
+.success-card{background:var(--navy);border:1px solid var(--gold);border-radius:6px;padding:48px 56px;text-align:center;max-width:480px;}
+.success-card h2{font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:28px;font-weight:300;margin-bottom:12px;}
+.success-card p{color:rgba(255,255,255,.65);font-size:14px;line-height:1.6;}
+.success-card .close-btn{margin-top:24px;display:inline-block;background:var(--gold);color:var(--navy);font-family:'Jost',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 28px;border:none;cursor:pointer;border-radius:2px;}
+@media(max-width:680px){.grid-wrapper,.bottom-row{grid-template-columns:1fr;padding:12px;}.grid-full{grid-column:1;}.name-bar{grid-template-columns:1fr;padding:14px;}.who-list{columns:1;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.body.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document.body){
+      if(t.classList.contains('check-item')||t.classList.contains('tag-btn')||t.classList.contains('pill-btn')||t.classList.contains('option-btn')){
+        t.classList.toggle('selected');return;
+      }
+      t=t.parentElement;
+    }
+  });
+});
+var _eu='elisha.springsteen',_ed='bflagency.com';
+function _em(){return _eu+'@'+_ed;}
+function bflSubmit(fid){
+  var name=document.querySelector('input[name="name"]').value.trim();
+  var email=document.querySelector('input[name="email"]').value.trim();
+  var phone=(document.querySelector('input[name="phone"]')||{}).value||'';
+  if(!name||!email){alert('Please enter your name and email address before submitting.');return;}
+  var sel=[];
+  document.querySelectorAll('.section-box').forEach(function(b){
+    var h=b.querySelector('h2');if(!h)return;
+    var s=[];b.querySelectorAll('.check-item.selected .check-label').forEach(function(l){s.push(l.textContent.trim());});
+    if(s.length)sel.push(h.textContent.trim()+': '+s.join('; '));
+  });
+  document.querySelectorAll('.options-grid').forEach(function(g,i){
+    var s=[];g.querySelectorAll('.option-btn.selected .option-text').forEach(function(t){s.push(t.textContent.trim());});
+    if(s.length)sel.push('Q'+(i+1)+': '+s.join('; '));
+  });
+  var tags=[];document.querySelectorAll('.tag-btn.selected').forEach(function(b){tags.push(b.textContent.trim());});
+  var pills=[];document.querySelectorAll('.pill-btn.selected').forEach(function(b){pills.push(b.textContent.trim());});
+  if(tags.length)sel.unshift('Interests: '+tags.join(', '));
+  if(pills.length)sel.push('Preferences: '+pills.join(', '));
+  var msg=sel.length?sel.join('\n'):'No specific selections made.';
+  var btn=document.querySelector('.cta-btn');
+  btn.textContent='Sending…';btn.disabled=true;
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:fid,subject:'New BFL Inquiry — '+name,
+      from_name:'BFL Forms',name:name,email:email,phone:phone||'Not provided',
+      selections:msg,botcheck:''})
+  }).then(function(r){return r.json();})
+  .then(function(d){
+    btn.textContent='Send My Information — I’m Ready';btn.disabled=false;
+    if(d.success){document.getElementById('success-overlay').classList.add('show');}
+    else{window.location.href='mailto:'+_em()+'?subject=New BFL Inquiry — '+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\n\n'+msg);}
+  }).catch(function(){
+    btn.textContent='Send My Information — I’m Ready';btn.disabled=false;
+    window.location.href='mailto:'+_em()+'?subject=New BFL Inquiry — '+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\n\n'+msg);
+  });
+}
+</script>
+</head>
+<body>
+<div id="success-overlay">
+<div class="success-card">
+<h2>Message Received</h2>
+<p>Thank you for reaching out. Elisha will be in touch with you soon to schedule your complimentary Wealth Strategy Analysis.</p>
+<button class="close-btn" onclick="document.getElementById('success-overlay').classList.remove('show')">Close</button>
+</div></div>
+<div class="header">
+<div class="header-logo">Built For Life Financial</div>
+<h1>Your Personal <em>Financial Interest Profile</em></h1>
+<div class="header-sub">Health · Wealth · Life · Retirement Income · Legal · ID Security · Business · Travel</div>
+<div class="header-contact">Elisha Springsteen &middot; Wealth Strategist &nbsp;|&nbsp;
+<a href="tel:2627209893">(262) 720-9893</a> &nbsp;|&nbsp;
+<a id="hdr-email" href="#"></a> &nbsp;|&nbsp;
+<a href="https://bflagency.com">bflagency.com</a></div>
+</div>
+<script>document.getElementById('hdr-email').href='mailto:'+_em();document.getElementById('hdr-email').textContent=_em();</script>
+<div class="broker-bar"><strong>Independent Broker:</strong> I represent multiple top-rated national carriers &mdash; delivering objective, carrier-agnostic solutions tailored to each client&rsquo;s unique goals. No single-carrier bias. Every recommendation is built around you.</div>
+<div class="name-bar">
+<div class="field-group"><label>Full Name</label><input type="text" name="name" placeholder="Your name"></div>
+<div class="field-group"><label>Phone</label><input type="tel" name="phone" placeholder="(000) 000-0000"></div>
+<div class="field-group"><label>Email</label><input type="email" name="email" placeholder="you@email.com"></div>
+</div>
+<div class="brings-section">
+<div class="brings-label">What brings you here today?</div>
+<div class="brings-options">
+<div class="tag-btn"><span class="tag-dot"></span>&nbsp;Protecting my family / income</div>
+<div class="tag-btn"><span class="tag-dot"></span>&nbsp;Growing &amp; protecting my wealth</div>
+<div class="tag-btn"><span class="tag-dot"></span>&nbsp;Planning for retirement</div>
+<div class="tag-btn"><span class="tag-dot"></span>&nbsp;I&rsquo;m a business owner / key decision-maker</div>
+</div></div>
+<div class="grid-wrapper">
+<div class="section-box"><div class="section-head"><h2>Health Insurance</h2><div class="carriers">UHC &middot; Anthem BCBS &middot; Network Health &middot; Quantum &middot; 360 Veteran</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Health coverage for me, my family, or my team</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Supplemental coverage (accident, illness, hospital)</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">VA disability or veteran benefit support</span></div></div></div>
+<div class="section-box"><div class="section-head"><h2>Life Insurance</h2><div class="carriers">Term &middot; Whole Life &middot; IUL &middot; Multiple Carriers</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Basic coverage &mdash; protect my family if I&rsquo;m gone</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Cash-value life policy (growth + protection)</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Business life / key-person coverage</span></div></div></div>
+<div class="section-box"><div class="section-head"><h2>Wealth Strategy</h2><div class="carriers">Built For Life &mdash; Wealth Strategist &middot; National Gold Consultants</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Keep more of what I earn (tax strategy)</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Grow &amp; protect my assets (IUL, gold, infinite banking)</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Build wealth for my children&rsquo;s future</span></div></div></div>
+<div class="section-box"><div class="section-head"><h2>Retirement Income</h2><div class="carriers">Athene &middot; North American &middot; Annuity Genius Platform</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Guaranteed income I can&rsquo;t outlive</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Protect my savings from market loss</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Roll over my 401(k) / IRA into something better</span></div></div></div>
+<div class="section-box"><div class="section-head"><h2>Legal &amp; ID Security</h2><div class="carriers">LegalShield &middot; IDShield</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">On-call attorney access (personal or business)</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Wills &amp; trust documents</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Identity &amp; cybersecurity protection (IDShield)</span></div></div></div>
+<div class="section-box"><div class="section-head"><h2>Travel &amp; Lifestyle</h2><div class="carriers">ELYT Premium Lifestyle Club</div></div><div class="section-items"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Exclusive travel &amp; hotel discounts for myself</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Travel perks as a business benefit for my team</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Income opportunity &mdash; become an ELYT partner</span></div></div></div>
+<div class="section-box grid-full"><div class="section-head"><h2>Business Financing</h2><div class="carriers">ROK Financial &middot; Zoho &middot; Visionary Flow Solutions</div></div><div class="section-items" style="display:flex;flex-direction:column;"><div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Funding for growth, equipment, or cash flow</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Business software &mdash; CRM, accounting &amp; operations</span></div>
+<div class="check-item"><div class="check-box"><svg viewBox="0 0 10 8" fill="none"><polyline points="1,4 3.5,7 9,1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">I need capital fast &mdash; quick approval options</span></div></div></div>
+</div>
+<div class="bottom-row">
+<div>
+<div class="inline-section" style="margin-bottom:12px;">
+<div class="inline-head"><h3>Best Time to Connect</h3></div>
+<div class="inline-options">
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;Morning</div>
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;Afternoon</div>
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;Evening</div>
+</div></div>
+<div class="inline-section">
+<div class="inline-head"><h3>Urgency &amp; Timeline</h3></div>
+<div class="inline-options">
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;I need help now</div>
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;Within 30 days</div>
+<div class="pill-btn"><span class="pill-dot"></span>&nbsp;Just exploring</div>
+</div></div></div>
+<div class="who-box">
+<div class="who-head"><h2>Who We Serve</h2></div>
+<ul class="who-list">
+<li>Physicians &amp; healthcare professionals</li>
+<li>Business owners &amp; entrepreneurs</li>
+<li>Corporate executives &amp; senior leaders</li>
+<li>Attorneys &amp; legal professionals</li>
+<li>Real estate investors &amp; developers</li>
+<li>High-income individuals &amp; families</li>
+<li>The self-employed and the ambitious</li>
+</ul></div></div>
+<div class="cta-section">
+<div class="cta-eyebrow">Your Next Step</div>
+<div class="cta-title">Complimentary <em>Wealth Strategy Analysis</em></div>
+<div class="cta-value">Valued at $5,000</div>
+<div class="cta-pillars">
+<span class="cta-pillar">No commitment</span>
+<span class="cta-pillar">No pitch</span>
+<span class="cta-pillar">No obligation</span>
+</div>
+<div class="cta-tagline">Just clarity on where you stand &mdash; and exactly where your opportunities are.</div>
+<button class="cta-btn" onclick="bflSubmit('059eaaf7-03be-41b4-a3ff-bb89126369ce')">Send My Information &mdash; I&rsquo;m Ready</button>
+<div class="cta-contact"><a href="tel:2627209893">(262) 720-9893</a> &nbsp;&middot;&nbsp; <span id="cta-email-059eaaf7"></span> &nbsp;&middot;&nbsp; <a href="https://bflagency.com">bflagency.com</a></div>
+</div>
+<div class="footer">Built For Life Financial &middot; Elisha Springsteen, Wealth Strategist &middot; bflagency.com</div>
+<script>
+(function(){var sp=document.getElementById('cta-email-059eaaf7');if(sp){var a=document.createElement('a');a.href='mailto:'+_em();a.textContent=_em();a.style.color='var(--gold-light)';sp.appendChild(a);}})();
+</script>
+</body>
+</html>
